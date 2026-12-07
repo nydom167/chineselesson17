@@ -1,0 +1,6 @@
+{
+  "name": "又好吃又便宜 · Lesson 17 Chinese Study Notes",
+  "description": "Interactive Chinese Lesson 17 study notes covering restaurant vocabulary, tastes, grammar patterns (又……又……, 什么的, 来, 别, 比 comparative sentences), dialogue, and potential complements (可能补语) in 9 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,647 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>又好吃又便宜</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+Khmer:wght@400;700&family=Noto+Sans+Lao:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: night-market menu board. Sticky section tabs, a lantern hero, then one interactive block per topic. */
+:root{
+  --bg:#F5F6F2; --surface:#FFFFFF; --fg:#1A2327; --muted:#5B6A70; --line:#D9DED8;
+  --jade:#0B7A64; --jade-soft:#DDF0EA; --lantern:#C8352B; --lantern-soft:#FBE4E1; --gold:#B9801A; --gold-soft:#F8EBCF;
+  --f-cn:"Noto Serif SC","Songti SC",serif; --f-body:"Noto Sans","Noto Sans SC","Noto Sans KR","Noto Sans Khmer","Noto Sans Lao","Noto Sans Arabic","PingFang SC","Microsoft YaHei",system-ui,sans-serif; --f-head:"Space Grotesk","Noto Sans","Noto Sans SC","Noto Sans KR","Noto Sans Khmer","Noto Sans Lao","Noto Sans Arabic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12191C; --surface:#1A2428; --fg:#ECEFEA; --muted:#9AAAA9; --line:#2C3A3F;
+  --jade:#4CC7A8; --jade-soft:#17352E; --lantern:#F0675C; --lantern-soft:#3A1E1D; --gold:#E3B04E; --gold-soft:#3A2F17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12191C; --surface:#1A2428; --fg:#ECEFEA; --muted:#9AAAA9; --line:#2C3A3F;
+  --jade:#4CC7A8; --jade-soft:#17352E; --lantern:#F0675C; --lantern-soft:#3A1E1D; --gold:#E3B04E; --gold-soft:#3A2F17; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font-family:var(--f-head);font-size:1.6rem;letter-spacing:-.01em;display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+h2 .cn{font-family:var(--f-cn);font-weight:900;color:var(--lantern);font-size:1.5rem}
+h3{font-family:var(--f-head);font-size:1.05rem;margin-bottom:.4rem}
+p{margin:.4rem 0}
+.pin{color:var(--muted);font-size:.86em}
+.en{color:var(--muted)}
+section{padding-top:56px;scroll-margin-top:60px}
+.lead{color:var(--muted);max-width:60ch}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:36px}
+.eyebrow{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:var(--lantern);font-weight:700}
+.hero h1{font-family:var(--f-cn);font-weight:900;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.1;margin:.3rem 0}
+.hero h1 span{color:var(--lantern)}
+.hero .sub{font-family:var(--f-head);color:var(--muted)}
+.bowl{width:100%;max-width:280px;justify-self:center}
+.steam{stroke:var(--muted);fill:none;stroke-width:3;stroke-linecap:round;opacity:.0;animation:steam 3.2s ease-in-out infinite}
+.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}35%{opacity:.7}100%{opacity:0;transform:translateY(-14px)}}
+.lantern{transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+.lantern.l2{animation-delay:-2s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.rise{animation:rise .6s ease both}
+@keyframes rise{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+nav a{flex:none;color:var(--fg);text-decoration:none;font-family:var(--f-head);font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav a:hover,nav a:focus-visible{border-color:var(--jade);color:var(--jade);outline:none}
+nav select{flex:none;max-width:220px}
+
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.goal{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.goal .box{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;transition:.2s}
+.goal[aria-pressed="true"]{border-color:var(--jade);background:var(--jade-soft)}
+.goal[aria-pressed="true"] .box{background:var(--jade);border-color:var(--jade);color:var(--bg)}
+.goal .box svg{width:14px;height:14px;opacity:0;transition:.2s}
+.goal[aria-pressed="true"] .box svg{opacity:1}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:14px}
+.meter i{display:block;height:100%;width:0;background:var(--jade);transition:width .4s}
+
+/* vocab */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{font:inherit;font-family:var(--f-head);font-size:.85rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:start;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.card:hover{border-color:var(--jade)}
+.card .zh{font-family:var(--f-cn);font-weight:600;font-size:1.5rem;line-height:1.3}
+.card .py{color:var(--muted);font-size:.85rem}
+.card .gl{font-size:.9rem}
+.test .card .py,.test .card .gl{filter:blur(7px);transition:filter .2s}
+.test .card.open .py,.test .card.open .gl{filter:none}
+
+/* taste */
+.tastes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:16px}
+.taste{border-radius:12px;padding:14px 8px;text-align:center;border:1px solid var(--line);background:var(--surface);cursor:pointer;font:inherit;color:inherit;transition:transform .2s}
+.taste:hover{transform:translateY(-3px)}
+.taste b{display:block;font-family:var(--f-cn);font-size:2rem;line-height:1.2}
+.taste.on{background:var(--gold-soft);border-color:var(--gold)}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.formula{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--f-head);background:var(--jade-soft);color:var(--fg);padding:6px 12px;border-radius:8px;font-weight:700}
+table{border-collapse:collapse;width:100%;min-width:420px}
+.tw{overflow-x:auto;margin-top:12px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td.zh{font-family:var(--f-cn);font-weight:600;font-size:1.1rem;white-space:nowrap}
+.sent{border-inline-start:3px solid var(--lantern);padding:2px 0 2px 0;padding-inline-start:12px;margin:12px 0}
+.sent .zh{font-family:var(--f-cn);font-size:1.25rem;font-weight:600}
+
+select,.btn{font:inherit;font-family:var(--f-head);border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 12px}
+.btn{cursor:pointer;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.ghost{background:var(--surface);color:var(--fg);border-color:var(--line)}
+.btn:focus-visible,select:focus-visible,.chip:focus-visible,.card:focus-visible,.goal:focus-visible,.taste:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.big{font-family:var(--f-cn);font-weight:900;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.2}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* dishes */
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.dish{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.dish .zh{font-family:var(--f-cn);font-weight:900;font-size:1.35rem}
+.note{background:var(--gold-soft);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.92rem}
+
+/* dialogue */
+.dlg{display:flex;flex-direction:column;gap:10px;margin-top:14px;min-height:60px}
+.line{display:flex;gap:10px;max-width:92%;animation:rise .45s ease both}
+.line .who{flex:none;width:52px;font-family:var(--f-cn);font-weight:600;font-size:.85rem;color:var(--muted);padding-top:10px;text-align:end}
+.bubble{background:var(--jade-soft);border-radius:4px 14px 14px 14px;padding:8px 14px;min-width:0}
+.line.r{align-self:flex-end;flex-direction:row-reverse}
+.line.r .bubble{background:var(--lantern-soft);border-radius:14px 4px 14px 14px}
+.line.r .who{text-align:start}
+.bubble .zh{font-family:var(--f-cn);font-size:1.15rem;font-weight:600}
+
+/* potential complement */
+.pair{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:18px 0}
+.verb,.comp{font-family:var(--f-cn);font-weight:900;font-size:2.4rem}
+.mid{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-cn);font-weight:900;font-size:2.4rem;color:var(--bg);background:var(--jade);transition:background .35s,transform .45s}
+.mid.neg{background:var(--lantern);transform:rotate(360deg)}
+.switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;width:max-content;max-width:100%}
+.switch button{font:inherit;font-family:var(--f-head);border:0;background:var(--surface);color:var(--fg);padding:8px 16px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.mistakes td:first-child{color:var(--lantern);text-decoration:line-through}
+.mistakes td:last-child{color:var(--jade);font-weight:700}
+
+/* quiz */
+.q{margin-top:18px}
+.q .qt{font-weight:700}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:start;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--jade)}
+.opt.good{background:var(--jade-soft);border-color:var(--jade)}
+.opt.bad{background:var(--lantern-soft);border-color:var(--lantern)}
+.score{font-family:var(--f-head);font-weight:700;font-size:1.2rem;margin-top:20px}
+
+.recap{counter-reset:r;display:grid;gap:10px;margin-top:16px}
+.recap div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tip{margin-top:16px;background:var(--gold-soft);border-radius:10px;padding:12px 16px}
+footer{margin-top:56px;color:var(--muted);font-size:.85rem}
+
+@media (max-width:640px){.hero{grid-template-columns:1fr}.bowl{max-width:200px;order:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steam{opacity:.5}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="rise">
+    <div class="eyebrow">第17课 · Lesson 17 · HSK 2–3–4</div>
+    <h1>又好吃<span>又</span>便宜</h1>
+    <div class="sub">yòu hǎochī yòu piányi · <span>Cheap and delicious</span></div>
+    <p class="lead">Study notes for ordering food in Chinese: restaurant words, tastes, four grammar patterns and the potential complement. Based on your Lesson 17 class material and the teacher's explanation of 又好吃又便宜.</p>
+  </div>
+  <svg class="bowl" viewBox="0 0 280 260" role="img" aria-label="Bowl of noodles with steam and two swaying lanterns">
+    <g class="lantern" style="transform-origin:50px 0"><line x1="50" y1="0" x2="50" y2="26" stroke="var(--muted)" stroke-width="2"/><ellipse cx="50" cy="48" rx="22" ry="24" fill="var(--lantern)"/><rect x="40" y="24" width="20" height="5" fill="var(--gold)"/><rect x="40" y="68" width="20" height="5" fill="var(--gold)"/></g>
+    <g class="lantern l2" style="transform-origin:230px 0"><line x1="230" y1="0" x2="230" y2="18" stroke="var(--muted)" stroke-width="2"/><ellipse cx="230" cy="38" rx="18" ry="20" fill="var(--lantern)"/><rect x="222" y="16" width="16" height="4" fill="var(--gold)"/><rect x="222" y="56" width="16" height="4" fill="var(--gold)"/></g>
+    <path class="steam" d="M110 120 q-12 -18 0 -36 q12 -18 0 -36"/>
+    <path class="steam s2" d="M140 120 q-12 -18 0 -36 q12 -18 0 -36"/>
+    <path class="steam s3" d="M170 120 q-12 -18 0 -36 q12 -18 0 -36"/>
+    <path d="M60 140 h160 a80 80 0 0 1 -160 0z" fill="var(--surface)" stroke="var(--fg)" stroke-width="4"/>
+    <path d="M70 140 q70 26 140 0" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M85 146 q55 18 110 0" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="170" cy="144" r="9" fill="var(--jade)"/>
+    <rect x="95" y="228" width="90" height="10" rx="5" fill="var(--fg)"/>
+    <line x1="200" y1="96" x2="246" y2="152" stroke="var(--lantern)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="214" y1="90" x2="256" y2="142" stroke="var(--lantern)" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</header>
+
+<nav aria-label="Sections"><div class="row">
+  <select id="lang" aria-label="Language / 语言"><option value="en">English (Nigeria 尼日利亚)</option><option value="ar">العربية (Algeria 阿尔及利亚, Chad 乍得)</option><option value="fr">Français (Chad 乍得, Algeria 阿尔及利亚)</option><option value="ur">اردو (Pakistan 巴基斯坦)</option><option value="km">ខ្មែរ (Cambodia 柬埔寨)</option><option value="vi">Tiếng Việt (Vietnam 越南)</option><option value="ru">Русский (Russia 俄罗斯)</option><option value="ko">한국어 (Korea 韩国)</option><option value="lo">ລາວ (Laos 老挝)</option></select>
+  <a href="#goals">Goals</a><a href="#words">Words</a><a href="#dishes">Dishes</a><a href="#grammar">Grammar</a><a href="#dialogue">Dialogue</a><a href="#can">Can / can't</a><a href="#quiz">Quiz</a><a href="#recap">Recap</a>
+</div></nav>
+<p class="pin" id="langNote" hidden>This translation could not load, so the page is showing English.</p>
+
+<section id="goals">
+  <h2><span class="cn">目标</span> What you will learn</h2>
+  <p class="lead">Tap a goal when you feel confident about it.</p>
+  <div class="goals" id="goalList"></div>
+  <div class="meter" aria-hidden="true"><i id="goalBar"></i></div>
+  <p class="pin" id="goalText" aria-live="polite"><span id="gN">0</span> / 5 <span>goals done</span><span id="gStar"></span></p>
+</section>
+
+<section id="words">
+  <h2><span class="cn">生词</span> New vocabulary</h2>
+  <p class="lead">Tap a card to flip it. Switch on test mode to hide pinyin and English until you tap.</p>
+  <div class="chips" id="vocabChips"></div>
+  <div class="cards" id="vocabCards"></div>
+
+  <div class="panel">
+    <h3>味道 <span>Taste board</span></h3>
+    <p class="en">Tap a taste to see it.</p>
+    <div class="tastes" id="tastes"></div>
+    <p id="tasteOut" class="big" style="margin-top:14px" aria-live="polite"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Useful opposites</h3>
+    <div class="tw"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>
+      <tr><td class="zh">饿 ↔ 饱</td><td>è ↔ bǎo</td><td>Hungry ↔ full</td></tr>
+      <tr><td class="zh">贵 ↔ 便宜</td><td>guì ↔ piányi</td><td>Expensive ↔ cheap</td></tr>
+      <tr><td class="zh">酸 ↔ 甜</td><td>suān ↔ tián</td><td>Sour ↔ sweet (different tastes)</td></tr>
+    </tbody></table></div>
+    <div class="sent"><div class="zh">我饿了。</div><div class="pin">Wǒ è le.</div><div class="en">I'm hungry.</div></div>
+    <div class="sent"><div class="zh">我吃饱了。</div><div class="pin">Wǒ chī bǎo le.</div><div class="en">I'm full.</div></div>
+    <div class="sent"><div class="zh">我会说中文。</div><div class="pin">Wǒ huì shuō Zhōngwén.</div><div class="en">I can speak Chinese.</div></div>
+    <div class="sent"><div class="zh">别担心。</div><div class="pin">Bié dānxīn.</div><div class="en">Don't worry.</div></div>
+  </div>
+</section>
+
+<section id="dishes">
+  <h2><span class="cn">菜名</span> Chinese dish names</h2>
+  <div class="dishes">
+    <div class="dish"><div class="zh">糖醋鱼</div><div class="pin">tángcù yú</div><div>Sweet and sour fish</div><div class="note">糖 = sugar, 醋 = vinegar</div></div>
+    <div class="dish"><div class="zh">西红柿炒鸡蛋</div><div class="pin">xīhóngshì chǎo jīdàn</div><div>Tomato and scrambled eggs</div></div>
+    <div class="dish"><div class="zh">鱼香茄子</div><div class="pin">yúxiāng qiézi</div><div>Fish-fragrant eggplant</div><div class="note">Usually no fish. 鱼香 is a flavour style.</div></div>
+    <div class="dish"><div class="zh">铁板牛肉</div><div class="pin">tiěbǎn niúròu</div><div>Sizzling iron-plate beef</div></div>
+    <div class="dish"><div class="zh">炒土豆丝</div><div class="pin">chǎo tǔdòu sī</div><div>Stir-fried shredded potatoes</div></div>
+  </div>
+</section>
+
+<section id="grammar">
+  <h2><span class="cn">语法</span> Grammar</h2>
+
+  <div class="panel">
+    <h3>1 · 又……又…… <span>Both … and …</span></h3>
+    <span class="formula">又 + A + 又 + B</span>
+    <p>Two qualities are true at the same time.</p>
+    <div class="ctrl">
+      <label>A <select id="yA"></select></label>
+      <label>B <select id="yB"></select></label>
+    </div>
+    <div class="big" id="yZh"></div><div class="pin" id="yPy"></div><div class="en" id="yEn"></div>
+    <div class="tw"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>
+      <tr><td class="zh">又酸又甜</td><td>yòu suān yòu tián</td><td>Both sour and sweet</td></tr>
+      <tr><td class="zh">又高又帅</td><td>yòu gāo yòu shuài</td><td>Tall and handsome</td></tr>
+      <tr><td class="zh">又白又胖</td><td>yòu bái yòu pàng</td><td>Fair and chubby</td></tr>
+      <tr><td class="zh">又大又漂亮</td><td>yòu dà yòu piàoliang</td><td>Big and beautiful</td></tr>
+      <tr><td class="zh">又便宜又好吃</td><td>yòu piányi yòu hǎochī</td><td>Cheap and delicious</td></tr>
+      <tr><td class="zh">又聪明又努力</td><td>yòu cōngming yòu nǔlì</td><td>Smart and hardworking</td></tr>
+    </tbody></table></div>
+    <div class="sent"><div class="zh">这个苹果又大又甜。</div><div class="pin">Zhège píngguǒ yòu dà yòu tián.</div><div class="en">This apple is big and sweet.</div></div>
+    <div class="sent"><div class="zh">他又会唱歌，又会跳舞。</div><div class="pin">Tā yòu huì chànggē, yòu huì tiàowǔ.</div><div class="en">He can both sing and dance.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>2 · 什么的 <span>And so on / etc.</span></h3>
+    <p>Put 什么的 at the end of a list when there are more examples you do not want to name.</p>
+    <div class="sent"><div class="zh">我喜欢吃鱼、鸡肉、牛肉什么的。</div><div class="pin">Wǒ xǐhuan chī yú, jīròu, niúròu shénme de.</div><div class="en">I like eating fish, chicken, beef, and so on.</div></div>
+    <div class="sent"><div class="zh">我喜欢打球、唱歌、游泳什么的。</div><div class="pin">Wǒ xǐhuan dǎ qiú, chànggē, yóuyǒng shénme de.</div><div class="en">I like playing ball, singing, swimming, and so on.</div></div>
+    <div class="sent"><div class="zh">早饭有包子、饺子、面包什么的。</div><div class="pin">Zǎofàn yǒu bāozi, jiǎozi, miànbāo shénme de.</div><div class="en">Breakfast has buns, dumplings, bread, and so on.</div></div>
+    <div class="note">什么？ = <span>What?</span> &nbsp;|&nbsp; 什么的 = <span>and so on / etc.</span></div>
+  </div>
+
+  <div class="panel">
+    <h3>3 · 来 <span>Ordering something</span></h3>
+    <span class="formula">来 + <span>quantity</span> + <span>item</span></span>
+    <p>In a restaurant or shop, 来 can mean "I'll have …" or "Give me …".</p>
+    <div class="ctrl">
+      <label>Item <select id="oItem"></select></label>
+      <label>How many <select id="oQty"><option value="0">一</option><option value="1">两</option><option value="2">三</option></select></label>
+    </div>
+    <div class="big" id="oZh"></div><div class="pin" id="oPy"></div><div class="en" id="oEn"></div>
+    <div class="tw"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>
+      <tr><td class="zh">来一瓶啤酒</td><td>lái yì píng píjiǔ</td><td>One bottle of beer, please.</td></tr>
+      <tr><td class="zh">来两碗米饭</td><td>lái liǎng wǎn mǐfàn</td><td>Two bowls of rice, please.</td></tr>
+      <tr><td class="zh">来一碗面条</td><td>lái yì wǎn miàntiáo</td><td>One bowl of noodles, please.</td></tr>
+      <tr><td class="zh">来三个包子</td><td>lái sān ge bāozi</td><td>Three steamed buns, please.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>4 · 别 + <span>verb</span> <span>Don't …</span></h3>
+    <div class="tw"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th></tr></thead><tbody>
+      <tr><td class="zh">别担心</td><td>bié dānxīn</td><td>Don't worry.</td></tr>
+      <tr><td class="zh">别说话</td><td>bié shuōhuà</td><td>Don't talk.</td></tr>
+      <tr><td class="zh">别吃</td><td>bié chī</td><td>Don't eat.</td></tr>
+      <tr><td class="zh">别走</td><td>bié zǒu</td><td>Don't go.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h3>量词 <span>Measure words</span></h3>
+    <div class="tw"><table><thead><tr><th>Word</th><th>Pinyin</th><th>Used for</th><th>Example</th></tr></thead><tbody>
+      <tr><td class="zh">瓶</td><td>píng</td><td>Bottles</td><td>一瓶牛奶 · <span>one bottle of milk</span></td></tr>
+      <tr><td class="zh">碗</td><td>wǎn</td><td>Bowls</td><td>一碗米饭 · <span>one bowl of rice</span></td></tr>
+      <tr><td class="zh">个</td><td>ge</td><td>General items</td><td>一个人 · <span>one person</span></td></tr>
+      <tr><td class="zh">条</td><td>tiáo</td><td>Long things; fish, noodles</td><td>一条鱼 · <span>one fish</span></td></tr>
+      <tr><td class="zh">位</td><td>wèi</td><td>People (polite)</td><td>三位客人 · <span>three guests</span></td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <h2><span class="cn">对话</span> Restaurant dialogue</h2>
+  <p class="lead">Press the button and the conversation plays one line at a time. Read each line aloud.</p>
+  <div class="ctrl"><button class="btn" id="dlgNext">Start dialogue</button><button class="btn ghost" id="dlgAll">Show all</button><button class="btn ghost" id="dlgReset">Reset</button></div>
+  <div class="dlg" id="dlg" aria-live="polite"></div>
+  <div class="panel">
+    <h3>Useful expressions</h3>
+    <div class="tw"><table><tbody>
+      <tr><td class="zh">您几位？</td><td>Nín jǐ wèi?</td><td>How many people?</td></tr>
+      <tr><td class="zh">里面请。</td><td>Lǐmiàn qǐng.</td><td>Please come inside.</td></tr>
+      <tr><td class="zh">你呢？</td><td>Nǐ ne?</td><td>What about you?</td></tr>
+      <tr><td class="zh">我喜欢辣的。</td><td>Wǒ xǐhuan là de.</td><td>I like spicy food.</td></tr>
+      <tr><td class="zh">我喜欢又酸又甜的。</td><td>Wǒ xǐhuan yòu suān yòu tián de.</td><td>I like sweet and sour food.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="can">
+  <h2><span class="cn">可能补语</span> Potential complements</h2>
+  <p class="lead">Tells us whether someone can or cannot do something successfully, or reach a result.</p>
+  <div class="panel">
+    <div class="ctrl"><span class="formula">Verb + 得 + complement = can</span><span class="formula" style="background:var(--lantern-soft)">Verb + 不 + complement = cannot</span></div>
+    <p class="en">In the negative, 不 replaces 得. Never write 得不 together.</p>
+    <div class="ctrl" id="pairPick"></div>
+    <div class="pair" aria-live="polite"><span class="verb" id="pV"></span><span class="mid" id="pM">得</span><span class="comp" id="pC"></span></div>
+    <div class="switch" role="group" aria-label="Positive or negative">
+      <button id="pPos" aria-pressed="true">Can 得</button><button id="pNeg" aria-pressed="false">Cannot 不</button>
+    </div>
+    <div class="sent" style="margin-top:18px"><div class="zh" id="pZh"></div><div class="pin" id="pPy"></div><div class="en" id="pEn"></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>More useful pairs</h3>
+    <div class="tw"><table><thead><tr><th>Can</th><th>Cannot</th><th>English</th></tr></thead><tbody>
+      <tr><td class="zh">听得懂</td><td class="zh">听不懂</td><td>Can / cannot understand by listening</td></tr>
+      <tr><td class="zh">跳得好</td><td class="zh">跳得不好</td><td>Dance well / not well</td></tr>
+      <tr><td class="zh">唱得好</td><td class="zh">唱得不好</td><td>Sing well / not well</td></tr>
+      <tr><td class="zh">理解得了</td><td class="zh">理解不了</td><td>Can / cannot understand</td></tr>
+      <tr><td class="zh">来得了</td><td class="zh">来不了</td><td>Can / cannot come</td></tr>
+    </tbody></table></div>
+    <div class="sent"><div class="zh">老师说得很清楚。</div><div class="pin">Lǎoshī shuō de hěn qīngchu.</div><div class="en">The teacher explains very clearly.</div></div>
+    <div class="sent"><div class="zh">我听不懂中文。</div><div class="pin">Wǒ tīng bu dǒng Zhōngwén.</div><div class="en">I cannot understand spoken Chinese.</div></div>
+    <div class="sent"><div class="zh">他唱得很好。</div><div class="pin">Tā chàng de hěn hǎo.</div><div class="en">He sings very well.</div></div>
+    <div class="sent"><div class="zh">明天我来不了。</div><div class="pin">Míngtiān wǒ lái bu liǎo.</div><div class="en">I cannot come tomorrow.</div></div>
+    <h3 style="margin-top:18px">Important complements</h3>
+    <div class="tw"><table><thead><tr><th>Complement</th><th>Pinyin</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td class="zh">完</td><td>wán</td><td>Finish / complete</td></tr>
+      <tr><td class="zh">清楚</td><td>qīngchu</td><td>Clearly</td></tr>
+      <tr><td class="zh">懂</td><td>dǒng</td><td>Understand</td></tr>
+      <tr><td class="zh">好</td><td>hǎo</td><td>Well</td></tr>
+      <tr><td class="zh">了</td><td>liǎo</td><td>Be able to / manage to (in 来得了)</td></tr>
+    </tbody></table></div>
+    <div class="note">In 来得了 / 来不了, 了 is pronounced liǎo, not le.</div>
+  </div>
+
+  <div class="panel">
+    <h3>能 or 可能补语?</h3>
+    <p>能 talks about ability or possibility. 可能补语 focuses on whether the action can reach its result.</p>
+    <div class="tw"><table><thead><tr><th>能</th><th>可能补语</th></tr></thead><tbody>
+      <tr><td>我能吃。<br><span class="pin">Wǒ néng chī.</span> <span class="en">I can eat.</span></td><td>我吃得完。<br><span class="pin">Wǒ chī de wán.</span> <span class="en">I can finish eating.</span></td></tr>
+      <tr><td>我不能吃。<br><span class="pin">Wǒ bù néng chī.</span> <span class="en">I cannot eat.</span></td><td>我吃不完。<br><span class="pin">Wǒ chī bu wán.</span> <span class="en">I cannot finish eating.</span></td></tr>
+    </tbody></table></div>
+    <div class="sent"><div class="zh">我能听中文，但是听不懂。</div><div class="pin">Wǒ néng tīng Zhōngwén, dànshì tīng bu dǒng.</div><div class="en">I can listen to Chinese, but I cannot understand it.</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>Common mistakes to avoid</h3>
+    <div class="tw"><table class="mistakes"><thead><tr><th>Incorrect</th><th>Correct</th></tr></thead><tbody>
+      <tr><td>吃得不完</td><td>吃不完</td></tr>
+      <tr><td>看得不懂</td><td>看不懂</td></tr>
+      <tr><td>说得不清楚 <span>(if you mean cannot explain clearly)</span></td><td>说不清楚</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2><span class="cn">练习</span> Practice</h2>
+  <p class="lead">Ten questions from your lesson. Pick an answer to see if it is right.</p>
+  <div id="quizBox"></div>
+  <div class="score" id="score" aria-live="polite"></div>
+  <div class="ctrl"><button class="btn ghost" id="quizReset">Try again</button></div>
+</section>
+
+<section id="recap">
+  <h2><span class="cn">总结</span> Notebook summary</h2>
+  <div class="recap">
+    <div><b>又……又……</b> <span>= Both … and …</span><br><span class="pin">这个菜又辣又好吃。 Zhège cài yòu là yòu hǎochī.</span></div>
+    <div><b>什么的</b> <span>= And so on / etc.</span><br><span class="pin">我喜欢鱼、肉、鸡蛋什么的。 Wǒ xǐhuan yú, ròu, jīdàn shénme de.</span></div>
+    <div><b>来 + <span>quantity</span> + <span>item</span></b> <span>= Order something</span><br><span class="pin">来一瓶牛奶。 Lái yì píng niúnǎi.</span></div>
+    <div><b>别 + <span>verb</span></b> <span>= Don't …</span><br><span class="pin">别担心。 Bié dānxīn.</span></div>
+    <div><b>可能补语</b><br><span>Positive: Verb + 得 + complement. Negative: Verb + 不 + complement.</span><br><span class="pin">听得懂 / 听不懂；看得懂 / 看不懂；吃得完 / 吃不完。</span></div>
+  </div>
+  <div class="tip"><b>Study tip.</b> First memorise the three grammar patterns 又……又……、什么的、来. Then practise the three key pairs 吃得完/吃不完、看得懂/看不懂、说得清楚/说不清楚 aloud.</div>
+  <footer>Lesson 17 · Chinese • Pinyin • English · HSK 2–3–4 study notes</footer>
+</section>
+
+</div>
+
+<script>window.TR=(function(){
+  var M={
+sub:"Cheap and delicious",
+intro:"Study notes for ordering food in Chinese: restaurant words, tastes, four grammar patterns and the potential complement. Based on your Lesson 17 class material and the teacher's explanation of 又好吃又便宜.",
+n_goals:"Goals",n_words:"Words",n_dishes:"Dishes",n_grammar:"Grammar",n_dialogue:"Dialogue",n_can:"Can / can't",n_quiz:"Quiz",n_recap:"Recap",
+h_goals:"What you will learn",goals_hint:"Tap a goal when you feel confident about it.",g1:"Restaurant vocabulary and ordering food",g2:"Chinese dish names and taste words",g4:"可能补语: Verb + 得 / 不 + complement",g5:"Examples, dialogue, and practice questions",goals_done:"goals done",
+h_words:"New vocabulary",words_hint:"Tap a card to flip it. Switch on test mode to hide pinyin and English until you tap.",restaurant:"Restaurant",c_food:"Food & taste",c_other:"Other",test_on:"Test mode: on",test_off:"Test mode: off",
+welcome:"Welcome",expensive:"Expensive",howmany:"How many people? (polite)",inside:"Inside",taste:"Taste / flavour",orderfood:"Order food",menu:"Menu",paybill:"Pay the bill",takeaway:"Pack food to take away",dishname:"Name of a dish",
+spicy:"Spicy",sour:"Sour",sweet:"Sweet",bitter:"Bitter",salty:"Salty",meat:"Meat",fish:"Fish",eggplant:"Eggplant",rice:"Cooked rice",beer:"Beer",hungry:"Hungry",full:"Full",soon:"Immediately / soon",
+notebook:"Notebook",chair:"Chair",bed:"Bed",milk:"Milk",icecream:"Ice cream",soup:"Soup",difficult:"Difficult",noodles:"Noodles",mw_long:"Measure word for long things",can_know:"Can / know how to",fragrant:"Fragrant; smells good",worry:"Worry",dont:"Don't…",
+taste_board:"Taste board",taste_hint:"Tap a taste to see it.",opposites:"Useful opposites",hdr_ch:"Chinese",hdr_py:"Pinyin",hdr_en:"English",opp1:"Hungry ↔ full",opp2:"Expensive ↔ cheap",opp3:"Sour ↔ sweet (different tastes)",
+s_hungry:"I'm hungry.",s_full:"I'm full.",s_speak:"I can speak Chinese.",s_worry:"Don't worry.",
+h_dishes:"Chinese dish names",d1:"Sweet and sour fish",d2:"Tomato and scrambled eggs",d3:"Fish-fragrant eggplant",d4:"Sizzling iron-plate beef",d5:"Stir-fried shredded potatoes",d_sugar:"糖 = sugar, 醋 = vinegar",d_nofish:"Usually no fish. 鱼香 is a flavour style.",
+h_grammar:"Grammar",both:"Both … and …",yy_p:"Two qualities are true at the same time.",yy1:"Both sour and sweet",yy2:"Tall and handsome",yy3:"Fair and chubby",yy4:"Big and beautiful",smart:"Smart and hardworking",ex_apple:"This apple is big and sweet.",ex_sing:"He can both sing and dance.",
+a_sour:"sour",a_sweet:"sweet",a_spicy:"spicy",a_tasty:"delicious",a_cheap:"cheap",a_big:"big",a_pretty:"beautiful",
+etc_h:"And so on / etc.",etc_p:"Put 什么的 at the end of a list when there are more examples you do not want to name.",etc1:"I like eating fish, chicken, beef, and so on.",etc2:"I like playing ball, singing, swimming, and so on.",etc3:"Breakfast has buns, dumplings, bread, and so on.",what:"What?",etc_lower:"and so on / etc.",
+lai_h:"Ordering something",quantity:"quantity",item:"item",lai_p:"In a restaurant or shop, 来 can mean “I'll have …” or “Give me …”.",lbl_item:"Item",lbl_qty:"How many",ord1:"One bottle of beer, please.",ord2:"Two bowls of rice, please.",ord3:"One bowl of noodles, please.",ord4:"Three steamed buns, please.",
+o_beer:"beer",o_rice:"rice",o_noodles:"noodles",o_bun:"steamed bun",u_bottle:"bottle",u_bowl:"bowl",
+verb:"verb",bie_h:"Don't …",bie1:"Don't talk.",bie2:"Don't eat.",bie3:"Don't go.",
+mw_h:"Measure words",hdr_word:"Word",hdr_use:"Used for",hdr_ex:"Example",mw1:"Bottles",mw2:"Bowls",mw3:"General items",mw4:"Long things; fish, noodles",mw5:"People (polite)",mwe1:"one bottle of milk",mwe2:"one bowl of rice",mwe3:"one person",mwe4:"one fish",mwe5:"three guests",
+h_dialogue:"Restaurant dialogue",dlg_hint:"Press the button and the conversation plays one line at a time. Read each line aloud.",b_start:"Start dialogue",b_next:"Next line",b_done:"Finished",b_all:"Show all",b_reset:"Reset",
+dl1:"Welcome! How many people?",dl2:"Three people.",dl3:"Please come inside.",dl4:"What dishes do you like?",dl5:"I like sweet and sour food.",dl6:"I like spicy food.",expr:"Useful expressions",ex1:"How many people?",ex3:"What about you?",
+h_can:"Potential complements",can_p:"Tells us whether someone can or cannot do something successfully, or reach a result.",f_can:"Verb + 得 + complement = can",f_cannot:"Verb + 不 + complement = cannot",can_note:"In the negative, 不 replaces 得. Never write 得不 together.",b_pos:"Can 得",b_neg:"Cannot 不",
+pe1:"I can finish these dishes.",pe2:"There is too much food; I cannot finish it.",pe3:"Am I explaining clearly?",pe4:"I cannot explain clearly.",pe5:"I can understand this character.",pe6:"This question is too difficult; I cannot understand it.",
+more_h:"More useful pairs",hdr_can:"Can",hdr_cannot:"Cannot",mp1:"Can / cannot understand by listening",mp2:"Dance well / not well",mp3:"Sing well / not well",mp4:"Can / cannot understand",mp5:"Can / cannot come",
+ms1:"The teacher explains very clearly.",ms2:"I cannot understand spoken Chinese.",ms3:"He sings very well.",ms4:"I cannot come tomorrow.",
+imp_h:"Important complements",hdr_comp:"Complement",hdr_mean:"Meaning",ic1:"Finish / complete",ic2:"Clearly",ic3:"Understand",ic4:"Well",ic5:"Be able to / manage to (in 来得了)",ic_note:"In 来得了 / 来不了, 了 is pronounced liǎo, not le.",
+neng_h:"能 or 可能补语?",neng_p:"能 talks about ability or possibility. 可能补语 focuses on whether the action can reach its result.",n1:"I can eat.",n2:"I cannot eat.",n3:"I can finish eating.",n4:"I cannot finish eating.",n5:"I can listen to Chinese, but I cannot understand it.",
+mist_h:"Common mistakes to avoid",hdr_inc:"Incorrect",hdr_cor:"Correct",mist_note:"(if you mean cannot explain clearly)",
+h_quiz:"Practice",quiz_p:"Ten questions from your lesson. Pick an answer to see if it is right.",answered:"answered",score:"Score",keep:"keep practising!",retry:"Try again",
+q1:"What does 又酸又甜 mean?",q2:"What does 什么的 mean at the end of a list?",q3:"How do you order one bottle of beer?",q4:"What does 别担心 mean?",q5:"Which dish usually has no fish despite its name?",q6:"What is the opposite of 饿?",q7:"Which sentence means “I can sing and dance”?",q8:"How do you say “I cannot finish eating”?",q9:"Which is the correct negative form of 说得清楚?",q10:"What does 看不懂 mean?",
+qa1:"Very spicy",qa2:"Very salty",qa3:"Why?",qa7:"Cannot understand by reading",qa8:"Cannot finish reading",qa9:"Cannot speak clearly",
+h_recap:"Notebook summary",r1:"= Both … and …",r2:"= And so on / etc.",r3:"= Order something",r4:"= Don't …",r_pos:"Positive: Verb + 得 + complement. Negative: Verb + 不 + complement.",tip_b:"Study tip.",
+tip:"First memorise the three grammar patterns 又……又……、什么的、来. Then practise the three key pairs 吃得完/吃不完、看得懂/看不懂、说得清楚/说不清楚 aloud."
+  };
+  function norm(s){return s.replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim()}
+  var rev={};for(var k in M){rev[norm(M[k])]=k}
+  var dict=null,lang='en',rec=new WeakMap(),cbs=[];
+  function t(en){var k=rev[norm(en)];return(dict&&k&&dict[k])||en}
+  function apply(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while((n=w.nextNode()))list.push(n);
+    list.forEach(function(n){
+      var r=rec.get(n);
+      if(r===undefined){
+        var s=n.nodeValue,tr=norm(s),k=tr&&rev[tr];
+        if(!k){rec.set(n,false);return}
+        var m=/^(\s*)[\s\S]*?(\s*)$/.exec(s);
+        r={k:k,pre:m[1],post:m[2],en:s.trim()};rec.set(n,r);
+      }
+      if(r){var tx=dict&&dict[r.k];n.nodeValue=r.pre+(tx||r.en)+r.post}
+    });
+  }
+  function setLang(code){
+    lang=code;
+    try{localStorage.setItem('l17lang',code)}catch(e){}
+    var go=function(d,ok){
+      dict=d;
+      document.querySelector('.wrap').dir=(code==='ar'||code==='ur')?'rtl':'ltr';
+      document.documentElement.lang=ok?code:'en';
+      var note=document.getElementById('langNote');if(note)note.hidden=ok;
+      cbs.forEach(function(f){f()});
+      apply(document.body);
+    };
+    if(code==='en'){go(null,true);return}
+    fetch('lang/'+code+'.json').then(function(r){if(!r.ok)throw new Error('x');return r.json()}).then(function(d){if(lang===code)go(d,true)}).catch(function(){if(lang===code)go(null,false)});
+  }
+  function init(){
+    var sel=document.getElementById('lang'),saved='en';
+    try{saved=localStorage.getItem('l17lang')||'en'}catch(e){}
+    if(sel){
+      if(![].some.call(sel.options,function(o){return o.value===saved}))saved='en';
+      sel.value=saved;
+      sel.onchange=function(){setLang(sel.value)};
+    }
+    if(saved!=='en')setLang(saved);
+  }
+  return{t:t,apply:apply,lang:function(){return lang},onChange:function(f){cbs.push(f)},init:init};
+})();
+</script>
+<script>
+(function(){
+  function $(s){return document.querySelector(s)}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function pop(n){n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop')}
+
+  /* goals */
+  var goals=['Restaurant vocabulary and ordering food','Chinese dish names and taste words','又……又……、什么的、来、别','可能补语: Verb + 得 / 不 + complement','Examples, dialogue, and practice questions'];
+  var done=[false,false,false,false,false];
+  var check='<svg viewBox="0 0 14 14"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var gl=$('#goalList');
+  goals.forEach(function(g,i){
+    var b=el('button','goal','<span class="box">'+check+'</span><span>'+g+'</span>');
+    b.setAttribute('aria-pressed','false');
+    b.onclick=function(){done[i]=!done[i];b.setAttribute('aria-pressed',done[i]);var n=done.filter(Boolean).length;$('#goalBar').style.width=(n*20)+'%';$('#gN').textContent=n;$('#gStar').textContent=n===5?' — 太棒了!':''};
+    gl.appendChild(b);
+  });
+
+  /* vocab */
+  var V={
+    'Restaurant':[['欢迎光临','huānyíng guānglín','Welcome'],['贵','guì','Expensive'],['几位','jǐ wèi','How many people? (polite)'],['里面','lǐmiàn','Inside'],['口味','kǒuwèi','Taste / flavour'],['点菜','diǎn cài','Order food'],['菜单','càidān','Menu'],['结账','jiézhàng','Pay the bill'],['打包','dǎbāo','Pack food to take away'],['饭馆','fànguǎn','Restaurant'],['菜名','càimíng','Name of a dish']],
+    'Food & taste':[['辣','là','Spicy'],['酸','suān','Sour'],['甜','tián','Sweet'],['苦','kǔ','Bitter'],['咸','xián','Salty'],['味道','wèidào','Taste / flavour'],['肉','ròu','Meat'],['鱼','yú','Fish'],['茄子','qiézi','Eggplant'],['米饭','mǐfàn','Cooked rice'],['啤酒','píjiǔ','Beer'],['饿','è','Hungry'],['饱','bǎo','Full'],['马上','mǎshàng','Immediately / soon']],
+    'Other':[['本子','běnzi','Notebook'],['椅子','yǐzi','Chair'],['床','chuáng','Bed'],['牛奶','niúnǎi','Milk'],['冰激凌','bīngjīlíng','Ice cream'],['汤','tāng','Soup'],['难','nán','Difficult'],['面条','miàntiáo','Noodles'],['条','tiáo','Measure word for long things'],['会','huì','Can / know how to'],['香','xiāng','Fragrant; smells good'],['担心','dānxīn','Worry'],['别','bié','Don\'t…']]
+  };
+  var cur='Restaurant',test=false;
+  var chips=$('#vocabChips'),cards=$('#vocabCards');
+  function drawChips(){
+    chips.innerHTML='';
+    Object.keys(V).forEach(function(k){var c=el('button','chip','<span>'+k+'</span> ('+V[k].length+')');c.setAttribute('aria-pressed',k===cur);c.onclick=function(){cur=k;drawChips();drawCards()};chips.appendChild(c)});
+    var t=el('button','chip',test?'Test mode: on':'Test mode: off');t.setAttribute('aria-pressed',test);t.onclick=function(){test=!test;drawChips();drawCards()};chips.appendChild(t);TR.apply(chips);
+  }
+  function drawCards(){
+    cards.innerHTML='';cards.className='cards'+(test?' test':'');
+    V[cur].forEach(function(w){
+      var c=el('button','card','<div class="zh">'+w[0]+'</div><div class="py">'+w[1]+'</div><div class="gl">'+w[2]+'</div>');
+      c.onclick=function(){c.classList.toggle('open');pop(c)};cards.appendChild(c);TR.apply(c);
+    });
+  }
+  drawChips();drawCards();
+
+  /* tastes */
+  var T=[['辣','là','Spicy','#'],['酸','suān','Sour'],['甜','tián','Sweet'],['苦','kǔ','Bitter'],['咸','xián','Salty']];
+  var tasteI=0;
+  function showTaste(){var t=T[tasteI];$('#tasteOut').innerHTML=t[0]+' <span class="pin" style="font-family:var(--f-body);font-weight:400;font-size:1rem">'+t[1]+' · '+TR.t(t[2])+'</span>'}
+  var tb=$('#tastes');
+  T.forEach(function(t,i){
+    var b=el('button','taste'+(i===0?' on':''),'<b>'+t[0]+'</b><span class="pin">'+t[1]+'</span>');
+    b.onclick=function(){tb.querySelectorAll('.taste').forEach(function(x){x.classList.remove('on')});b.classList.add('on');tasteI=i;showTaste();pop($('#tasteOut'))};
+    tb.appendChild(b);
+  });
+
+  showTaste();
+  /* 又...又... */
+  var A=[['酸','suān','sour'],['甜','tián','sweet'],['辣','là','spicy'],['好吃','hǎochī','delicious'],['便宜','piányi','cheap'],['大','dà','big'],['漂亮','piàoliang','beautiful']];
+  var yA=$('#yA'),yB=$('#yB');
+  A.forEach(function(a,i){yA.add(new Option(a[0]+' '+a[1],i));yB.add(new Option(a[0]+' '+a[1],i))});
+  yA.value=2;yB.value=3;
+  function yy(){
+    var a=A[yA.value],b=A[yB.value];
+    $('#yZh').textContent='这个菜又'+a[0]+'又'+b[0]+'。';
+    $('#yPy').textContent='Zhège cài yòu '+a[1]+' yòu '+b[1]+'.';
+    $('#yEn').textContent=TR.lang()==='en'?'This dish is '+a[2]+' and '+b[2]+'.':TR.t('Both … and …')+': '+TR.t(a[2])+' · '+TR.t(b[2]);
+    pop($('#yZh'));
+  }
+  yA.onchange=yy;yB.onchange=yy;yy();
+
+  /* 来 */
+  var O=[['啤酒','píjiǔ','beer','瓶','píng','bottle'],['米饭','mǐfàn','rice','碗','wǎn','bowl'],['面条','miàntiáo','noodles','碗','wǎn','bowl'],['包子','bāozi','steamed bun','个','ge','']];
+  var N=[['一','yì',1],['两','liǎng',2],['三','sān',3]];
+  var oI=$('#oItem');O.forEach(function(o,i){oI.add(new Option(o[0]+' '+o[1],i))});
+  function od(){
+    var o=O[oI.value],n=N[$('#oQty').value];
+    $('#oZh').textContent='来'+n[0]+o[3]+o[0];
+    $('#oPy').textContent='lái '+n[1]+' '+o[4]+' '+o[1];
+    var unit=o[5]?(n[2]>1?o[5]+'s':o[5])+' of ':'';
+    var noun=o[5]?o[2]:(n[2]>1?o[2]+'s':o[2]);
+    $('#oEn').textContent=TR.lang()==='en'?n[2]+' '+unit+noun+', please.':TR.t(o[2])+': '+n[2]+(o[5]?' '+TR.t(o[5]):'');
+    pop($('#oZh'));
+  }
+  oI.onchange=od;$('#oQty').onchange=od;od();
+
+  /* dialogue */
+  var D=[['服务员','欢迎光临！您几位？','Huānyíng guānglín! Nín jǐ wèi?','Welcome! How many people?',0],
+         ['客人','三个人。','Sān ge rén.','Three people.',1],
+         ['服务员','里面请！','Lǐmiàn qǐng!','Please come inside.',0],
+         ['杰夫','你们喜欢吃什么菜？','Nǐmen xǐhuan chī shénme cài?','What dishes do you like?',1],
+         ['安妮','我喜欢又酸又甜的。','Wǒ xǐhuan yòu suān yòu tián de.','I like sweet and sour food.',0],
+         ['丽莎','我喜欢辣的。','Wǒ xǐhuan là de.','I like spicy food.',1]];
+  var di=0,dd=$('#dlg'),dn=$('#dlgNext');
+  function addLine(){
+    if(di>=D.length)return;var l=D[di++];
+    var d=el('div','line'+(l[4]?' r':''),'<div class="who">'+l[0]+'</div><div class="bubble"><div class="zh">'+l[1]+'</div><div class="pin">'+l[2]+'</div><div class="en">'+l[3]+'</div></div>');
+    dd.appendChild(d);TR.apply(d);
+    dn.textContent=di>=D.length?'Finished':'Next line';TR.apply(dn);
+    if(di>=D.length)dn.disabled=true;
+  }
+  dn.onclick=addLine;
+  $('#dlgAll').onclick=function(){while(di<D.length)addLine()};
+  $('#dlgReset').onclick=function(){di=0;dd.innerHTML='';dn.disabled=false;dn.textContent='Start dialogue';TR.apply(dn)};
+
+  /* potential complement */
+  var P=[
+    ['吃','完','吃得完','chī de wán','吃不完','chī bu wán','这些菜我吃得完。','Zhèxiē cài wǒ chī de wán.','I can finish these dishes.','菜太多了，我吃不完。','Cài tài duō le, wǒ chī bu wán.','There is too much food; I cannot finish it.'],
+    ['说','清楚','说得清楚','shuō de qīngchu','说不清楚','shuō bu qīngchu','我说得清楚吗？','Wǒ shuō de qīngchu ma?','Am I explaining clearly?','我说不清楚。','Wǒ shuō bu qīngchu.','I cannot explain clearly.'],
+    ['看','懂','看得懂','kàn de dǒng','看不懂','kàn bu dǒng','这个汉字我看得懂。','Zhège Hànzì wǒ kàn de dǒng.','I can understand this character.','这个问题太难了，我看不懂。','Zhège wèntí tài nán le, wǒ kàn bu dǒng.','This question is too difficult; I cannot understand it.']
+  ];
+  var pi=0,neg=false,pp=$('#pairPick');
+  function drawPair(){
+    var p=P[pi];
+    $('#pV').textContent=p[0];$('#pC').textContent=p[1];
+    var m=$('#pM');m.textContent=neg?'不':'得';m.className='mid'+(neg?' neg':'');
+    var k=neg?9:6,pyk=neg?10:7,ek=neg?11:8;
+    $('#pZh').textContent=p[k-(neg?0:0)];
+    $('#pPy').textContent=p[pyk];$('#pEn').textContent=p[ek];TR.apply($('#pEn'));
+    $('#pPos').setAttribute('aria-pressed',!neg);$('#pNeg').setAttribute('aria-pressed',neg);
+    pp.querySelectorAll('.chip').forEach(function(c,i){c.setAttribute('aria-pressed',i===pi)});
+    pop($('#pZh'));
+  }
+  P.forEach(function(p,i){var c=el('button','chip',p[2]+' / '+p[4]);c.onclick=function(){pi=i;drawPair()};pp.appendChild(c)});
+  $('#pPos').onclick=function(){neg=false;drawPair()};
+  $('#pNeg').onclick=function(){neg=true;drawPair()};
+  drawPair();
+
+  /* quiz */
+  var Q=[
+    ['What does 又酸又甜 mean?',['Very spicy','Both sour and sweet','Very salty'],1],
+    ['What does 什么的 mean at the end of a list?',['What?','Why?','And so on / etc.'],2],
+    ['How do you order one bottle of beer?',['一瓶啤酒','来一瓶啤酒','一个啤酒'],1],
+    ['What does 别担心 mean?',['I\'m hungry.','Don\'t worry.','I\'m full.'],1],
+    ['Which dish usually has no fish despite its name?',['糖醋鱼','铁板牛肉','鱼香茄子'],2],
+    ['What is the opposite of 饿?',['饱','辣','酸'],0],
+    ['Which sentence means “I can sing and dance”?',['我喜欢唱歌。','我又会唱歌，又会跳舞。','我不喜欢跳舞。'],1],
+    ['How do you say “I cannot finish eating”?',['吃得完','吃不完','吃得清楚'],1],
+    ['Which is the correct negative form of 说得清楚?',['说得不清楚','说不清楚','不说得清楚'],1],
+    ['What does 看不懂 mean?',['Cannot understand by reading','Cannot finish reading','Cannot speak clearly'],0]
+  ];
+  var right=0,answered=0,qb=$('#quizBox');
+  function drawQuiz(){
+    right=0;answered=0;qb.innerHTML='';$('#score').textContent='';
+    Q.forEach(function(q,qi){
+      var box=el('div','q','<div class="qt">'+(qi+1)+'. '+q[0]+'</div>');
+      var os=el('div','opts');
+      q[1].forEach(function(t,oi){
+        var b=el('button','opt',t);
+        b.onclick=function(){
+          if(box.dataset.done)return;box.dataset.done=1;answered++;
+          var ok=oi===q[2];if(ok)right++;
+          b.classList.add(ok?'good':'bad');
+          if(!ok)os.children[q[2]].classList.add('good');
+          os.querySelectorAll('.opt').forEach(function(x){x.disabled=true});
+          var sc=$('#score');
+          if(answered===Q.length){sc.innerHTML='<span>Score</span>: <b>'+right+'</b> / '+Q.length+' '+(right===Q.length?'太棒了!':right>=7?'很好!':'<span>keep practising!</span>')}
+          else{sc.innerHTML='<b>'+answered+'</b> / '+Q.length+' <span>answered</span>'}
+          TR.apply(sc);
+        };
+        os.appendChild(b);
+      });
+      box.appendChild(os);qb.appendChild(box);TR.apply(box);
+    });
+  }
+  $('#quizReset').onclick=drawQuiz;drawQuiz();
+  TR.onChange(function(){showTaste();yy();od();drawPair();drawChips();drawCards()});
+  TR.init();
+})();
+</script>
+
+</body></html>
